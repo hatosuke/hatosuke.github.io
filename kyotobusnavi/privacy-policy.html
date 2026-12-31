@@ -167,6 +167,7 @@
 
     <div class="header-nav">
       <h1 style="margin: 0;">プライバシーポリシー</h1>
+      <a href="#english" class="header-nav-link" lang="en">English</a>
     </div>
 
     <div class="intro">
@@ -179,7 +180,7 @@
       <ul>
         <li><strong>位置情報</strong>：近くのバス停を検索するために使用します。位置情報はデバイス上でのみ処理され、外部サーバーに送信されることはありません。</li>
         <li><strong>利用状況</strong>：アプリの改善のため、表示したバス停や系統、検索した文字数と結果の件数、機能の利用、購入手続きの結果、端末の種類やOSのバージョン、おおよその地域などを、アプリごとに割り当てられる識別子とともに収集します。検索欄に入力した文字そのものは収集しません。</li>
-        <li><strong>購入情報</strong>：プレミアムの購入状態は、Apple社の仕組みを使って端末上で確認します。お支払い情報はApple社が処理し、当アプリは取得しません。</li>
+        <li><strong>購入情報</strong>：プレミアムの購入状態は、Apple社の仕組みを使って端末上で確認します。購入が完了したときは、購入状況を集計するため、商品名、価格、通貨、取引番号を Firebase Analytics に送信します。お支払い情報はApple社が処理し、当アプリは取得しません。</li>
       </ul>
       <div class="highlight-box">
         <p><strong>当アプリは、氏名・メールアドレス・電話番号などの個人を特定する情報は一切収集いたしません。</strong></p>
@@ -191,6 +192,7 @@
       <p>当アプリは、以下の外部サービスを利用しています。</p>
       <ul>
         <li><strong>公共交通オープンデータセンター（ODPT）API</strong>：京都バスの運行データ（時刻表、バス運行情報等）を取得するために使用します。</li>
+        <li><strong>Firebase Storage</strong>（Google社）：時刻表データを配信するために使用します。</li>
         <li><strong>Firebase Analytics</strong>（Google社）：アプリの利用状況を集計し、改善に役立てるために使用します。</li>
         <li><strong>Firebase Crashlytics</strong>：アプリのクラッシュ情報を収集し、品質向上に役立てています。収集される情報は匿名化されたクラッシュログであり、個人を特定する情報は含まれません。</li>
       </ul>
@@ -198,10 +200,10 @@
 
     <div class="section">
       <h2>3. データの保存について</h2>
-      <p>お気に入りバス停・お気に入り路線などのユーザー設定データは、すべて端末内のローカルストレージにのみ保存されます。</p>
+      <p>お気に入りバス停・お気に入り路線の一覧などのユーザー設定データは、端末内にのみ保存されます。</p>
       <ul>
-        <li>これらのデータは外部サーバーに送信されることはありません</li>
-        <li>データは端末内でのみ管理され、第三者がアクセスすることはできません</li>
+        <li>一覧そのものを外部サーバーに送信することはありません</li>
+        <li>お気に入りを追加または削除したときは、そのバス停の番号や系統名を、利用状況として Firebase Analytics に送信します</li>
       </ul>
     </div>
 
@@ -213,6 +215,7 @@
     <div class="section">
       <h2>5. データの削除</h2>
       <p>当アプリ内で保存されたデータは、アプリをアンインストールすることで完全に削除できます。</p>
+      <p>すでに送信された利用状況とクラッシュ情報は、Google社のサービスで一定期間保管された後、削除されます（集計済みの統計を除きます）。これらは氏名などと結び付いていないため、特定の方の分だけを探して削除することはできません。</p>
     </div>
 
     <div class="section">
@@ -229,6 +232,62 @@
       <p>本プライバシーポリシーは、必要に応じて内容を変更することがあります。変更後の内容は、当アプリまたは関連ウェブサイト上に掲載された時点から適用されます。</p>
       <div class="note">
         <p><strong>最終更新日：</strong>2026年12月31日</p>
+      </div>
+    </div>
+
+    <div id="english" lang="en" style="margin-top: 60px;">
+      <h1>Privacy Policy – Kyoto Bus Navi</h1>
+
+      <div class="section">
+        <h2>1. Information we use</h2>
+        <ul>
+          <li><strong>Location</strong>: Used to find nearby bus stops. It is processed only on your device and is never sent to a server.</li>
+          <li><strong>Usage data</strong>: To improve the app, we collect the stops and routes you view or add to favorites, the length of your search text and the number of results, the features you use, the outcome of purchases, your device type and OS version, and your approximate region, together with an identifier assigned to each app installation. We do not collect the text you type in the search box.</li>
+          <li><strong>Purchases</strong>: Your Premium status is checked on your device through Apple. When a purchase completes, we send the product name, price, currency, and transaction number to Firebase Analytics to count purchases. Apple handles payment details, and the app never receives them.</li>
+        </ul>
+        <div class="highlight-box">
+          <p><strong>We do not collect information that identifies you, such as your name, email address, or phone number.</strong></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. External services</h2>
+        <ul>
+          <li><strong>Public Transportation Open Data Center (ODPT) API</strong>: Provides Kyoto Bus service data.</li>
+          <li><strong>Firebase Storage</strong> (Google): Delivers timetable data.</li>
+          <li><strong>Firebase Analytics</strong> (Google): Measures app usage.</li>
+          <li><strong>Firebase Crashlytics</strong> (Google): Collects crash reports to improve quality.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>3. Data on your device</h2>
+        <p>Your lists of favorite stops and routes are stored only on your device. We do not send the lists themselves. When you add or remove a favorite, we send that stop's number and, when adding a route, the route name to Firebase Analytics as usage data.</p>
+      </div>
+
+      <div class="section">
+        <h2>4. Sharing</h2>
+        <p>Usage data and crash reports are sent to Google through the services above. We do not use them for advertising or to track you across other companies' apps and websites.</p>
+      </div>
+
+      <div class="section">
+        <h2>5. Deletion</h2>
+        <p>Deleting the app deletes all data stored on your device. Usage data and crash reports already sent are kept in Google's services for a limited period and then deleted, except for aggregated statistics. They are not connected to your name or contact details, so we cannot find and delete the data of one person.</p>
+      </div>
+
+      <div class="section">
+        <h2>6. Contact</h2>
+        <div class="contact-info">
+          <p><strong>Email: </strong>kiyosumi.digital@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>7. Changes</h2>
+        <p>We may update this policy. Changes take effect when they are posted on this page.</p>
+        <div class="note">
+          <p><strong>Last updated: </strong>December 31, 2026</p>
+        </div>
       </div>
     </div>
 
